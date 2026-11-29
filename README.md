@@ -10,7 +10,7 @@ needs them.
 Copy the library straight out of this image in a multi-stage build:
 
 ```dockerfile
-COPY --from=arsiachou/libfaketime:v0.9.13-glibc2.31 /usr/local/lib/faketime/ /usr/local/lib/faketime/
+COPY --from=arsiachou/libfaketime:v0.9.14-glibc2.31 /usr/local/lib/faketime/ /usr/local/lib/faketime/
 ```
 
 Then preload it for the process that needs a fake clock:
@@ -26,7 +26,7 @@ LD_PRELOAD=$LIB FAKETIME='@2020-01-01 00:00:00' date  # anchored, keeps advancin
 Or copy the files onto the host first:
 
 ```sh
-cid=$(docker create arsiachou/libfaketime:v0.9.13-glibc2.31)
+cid=$(docker create arsiachou/libfaketime:v0.9.14-glibc2.31)
 docker cp "$cid:/usr/local/lib/faketime/." ./faketime
 docker rm "$cid"
 ```
@@ -40,9 +40,9 @@ below your target's glibc:
 
 | tag (glibc2.31 shown) | meaning |
 |---|---|
-| `v0.9.13-glibc2.31-debian11.11` | exact point release, never moves |
-| `v0.9.13-glibc2.31-debian11` | follows the Debian 11.x line |
-| `v0.9.13-glibc2.31` | baseline only, follows the newest carrier |
+| `v0.9.14-glibc2.31-debian13.2` | exact point release, never moves |
+| `v0.9.14-glibc2.31-debian13` | follows the Debian 13.x line |
+| `v0.9.14-glibc2.31` | baseline only, follows the newest carrier |
 
 New baselines are published as new `-glibc` tags and leave existing tags
 untouched.
